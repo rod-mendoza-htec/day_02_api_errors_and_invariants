@@ -32,11 +32,14 @@ RingResult int_ring_pop(IntRing* ring, int* value){
     if (result != RING_OK){
         return result; 
     }
-
+    if (value == NULL){
+        return RING_ERROR_NULL;
+    }
     if(int_ring_is_empty(ring)){
         return RING_ERROR_EMPTY;
     }
-
+   
+    
     *value = ring->data[ring->head];
     ring->head = (ring->head + 1) % INT_RING_CAPACITY;
     ring->size--;
@@ -47,7 +50,9 @@ RingResult int_ring_peek(const IntRing* ring, int* value){
     if (result != RING_OK){
         return result; 
     }
-    
+    if (value == NULL){
+        return RING_ERROR_NULL;
+    }
     if(int_ring_is_empty(ring)){
         return RING_ERROR_EMPTY;
     }
